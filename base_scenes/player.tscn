@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://6syf27m1f43c"]
+
+[ext_resource type="Script" uid="uid://bgi5fjq13itoo" path="res://player.gd" id="1_i8v3d"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8v3d"]
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_i8v3d")
+
+[node name="model" type="Node3D" parent="."]
+
+[node name="head" type="Node3D" parent="model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="eyes" type="Node3D" parent="model/head"]
+
+[node name="Camera3D" type="Camera3D" parent="model/head/eyes"]
+
+[node name="sounds" type="Node3D" parent="."]
+
+[node name="user_interface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="player_state_machine" type="Node" parent="."]
+
+[node name="timers" type="Node" parent="."]
+
+[node name="standing_collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_i8v3d")
