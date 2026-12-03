@@ -1,12 +1,37 @@
-[gd_scene load_steps=2 format=3 uid="uid://86xkya1e1tuh"]
+[gd_scene load_steps=8 format=3 uid="uid://86xkya1e1tuh"]
 
 [ext_resource type="PackedScene" uid="uid://6syf27m1f43c" path="res://base_scenes/player.tscn" id="1_vxgxy"]
+[ext_resource type="Texture2D" uid="uid://bg38rabowamtv" path="res://assets/textures/dev/grids/Orange/texture_07.png" id="1_wl284"]
+[ext_resource type="Texture2D" uid="uid://bivpderkyrxej" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="3_r5bhv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnj4y"]
+albedo_texture = ExtResource("1_wl284")
+uv1_triplanar = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bjuti"]
+panorama = ExtResource("3_r5bhv")
+
+[sub_resource type="Sky" id="Sky_4x6nr"]
+sky_material = SubResource("PanoramaSkyMaterial_bjuti")
+
+[sub_resource type="Environment" id="Environment_cdaw4"]
+background_mode = 2
+sky = SubResource("Sky_4x6nr")
 
 [node name="test_level" type="Node3D"]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="."]
-transform = Transform3D(20, 0, 0, 0, 2, 0, 0, 0, 20, 0, 0, 0)
+[node name="real" type="CSGBox3D" parent="."]
+material_override = SubResource("StandardMaterial3D_gnj4y")
 use_collision = true
+size = Vector3(20, 1, 20)
 
 [node name="player" parent="." instance=ExtResource("1_vxgxy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5108092, 0)
+
+[node name="env" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env"]
+environment = SubResource("Environment_cdaw4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env"]
+transform = Transform3D(1, 0, 0, 0, 0.92285436, 0.38514915, 0, -0.38514915, 0.92285436, 0, 9.402992, 0.12260485)

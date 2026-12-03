@@ -1,6 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://6syf27m1f43c"]
+[gd_scene load_steps=8 format=3 uid="uid://6syf27m1f43c"]
 
-[ext_resource type="Script" uid="uid://bgi5fjq13itoo" path="res://player.gd" id="1_i8v3d"]
+[ext_resource type="Script" uid="uid://bgi5fjq13itoo" path="res://scripts/player.gd" id="1_i8v3d"]
+[ext_resource type="AudioStream" uid="uid://bwtk13gk7g31q" path="res://assets/sounds/footstep1_bitcrushed.wav" id="2_7y62w"]
+[ext_resource type="AudioStream" uid="uid://bvq0q1h4j4cx4" path="res://assets/sounds/footstep2_bitcrushed.wav" id="3_c72js"]
+[ext_resource type="AudioStream" uid="uid://cl4lkw2phyjhc" path="res://assets/sounds/footstep3_bitcrushed.wav" id="4_ya6h1"]
+[ext_resource type="AudioStream" uid="uid://c7jib3rdyweb7" path="res://assets/sounds/footstep4_bitcrushed.wav" id="5_4mmd0"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kbbe6"]
+random_pitch = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("2_7y62w")
+stream_1/stream = ExtResource("3_c72js")
+stream_2/stream = ExtResource("4_ya6h1")
+stream_3/stream = ExtResource("5_4mmd0")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i8v3d"]
 
@@ -18,6 +30,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="sounds" type="Node3D" parent="."]
 
+[node name="footstep_sound" type="AudioStreamPlayer3D" parent="sounds"]
+stream = SubResource("AudioStreamRandomizer_kbbe6")
+
 [node name="user_interface" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
@@ -28,6 +43,6 @@ offset_bottom = 40.0
 
 [node name="timers" type="Node" parent="."]
 
-[node name="standing_collision" type="CollisionShape3D" parent="."]
+[node name="collision_box" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_i8v3d")
