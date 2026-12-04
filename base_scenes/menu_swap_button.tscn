@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c13628tpvxaon"]
+
+[ext_resource type="Script" uid="uid://cta208g01nfdf" path="res://menu_swap_button.gd" id="1_uburm"]
+
+[node name="menu_swap_button" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_uburm")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="request_menu_switch" from="." to="." method="_on_request_menu_switch"]

@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://6syf27m1f43c"]
+[gd_scene load_steps=9 format=3 uid="uid://6syf27m1f43c"]
 
 [ext_resource type="Script" uid="uid://bgi5fjq13itoo" path="res://scripts/player.gd" id="1_i8v3d"]
 [ext_resource type="AudioStream" uid="uid://bwtk13gk7g31q" path="res://assets/sounds/footstep1_bitcrushed.wav" id="2_7y62w"]
 [ext_resource type="AudioStream" uid="uid://bvq0q1h4j4cx4" path="res://assets/sounds/footstep2_bitcrushed.wav" id="3_c72js"]
 [ext_resource type="AudioStream" uid="uid://cl4lkw2phyjhc" path="res://assets/sounds/footstep3_bitcrushed.wav" id="4_ya6h1"]
 [ext_resource type="AudioStream" uid="uid://c7jib3rdyweb7" path="res://assets/sounds/footstep4_bitcrushed.wav" id="5_4mmd0"]
+[ext_resource type="Script" uid="uid://bu4nfr23bd3w5" path="res://scripts/reticle.gd" id="6_c72js"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kbbe6"]
 random_pitch = 1.2
@@ -35,9 +36,23 @@ stream = SubResource("AudioStreamRandomizer_kbbe6")
 
 [node name="user_interface" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="reticle" type="CenterContainer" parent="user_interface"]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("6_c72js")
 
 [node name="player_state_machine" type="Node" parent="."]
 

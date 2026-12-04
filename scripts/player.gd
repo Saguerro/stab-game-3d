@@ -66,14 +66,24 @@ func _physics_process(delta: float) -> void:
 	#handle crouching
 	if Input.is_action_pressed("crouch"):
 		crouching = true
-		collision_box.shape.height = lerp(collision_box.shape.height, crouch_head_height, lerp_speed * delta)
-		head.position.y = lerp(head.position.y, crouch_height, lerp_speed * delta)
+		collision_box.shape.height = lerp(collision_box.shape.height, crouch_height, lerp_speed * delta)
+		head.position.y = lerp(head.position.y, crouch_head_height, lerp_speed * delta)
 		print(collision_box.shape.height)
+		#rounds the collision size and camera height
+		if (collision_box.shape.height - crouch_height) < .005:
+			collision_box.shape.height = crouch_height
+		if (head.position.y - crouch_head_height) < .005:
+			head.position.y = crouch_head_height
 	else:
 		crouching = false
-		collision_box.shape.height = lerp(collision_box.shape.height, stand_head_height, lerp_speed * delta)
-		head.position.y = lerp(head.position.y, stand_height, lerp_speed * delta)
+		collision_box.shape.height = lerp(collision_box.shape.height, stand_height, lerp_speed * delta)
+		head.position.y = lerp(head.position.y, stand_head_height, lerp_speed * delta)
 		print(collision_box.shape.height)
+		#rounds the collision size and camera height
+		if (collision_box.shape.height - stand_height) > -.005:
+			collision_box.shape.height = stand_height
+		if (head.position.y - stand_head_height) > -.005:
+			head.position.y = stand_head_height
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
