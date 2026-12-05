@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Stab Game 3D"
-run/main_scene="uid://86xkya1e1tuh"
+run/main_scene="uid://bxb6ihgus0frp"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://vlkexkcy4j1d"]
+
+[ext_resource type="Script" uid="uid://31sgb01ak1gc" path="res://quit_to_desktop_button.gd" id="1_k6m63"]
+
+[node name="quit_to_desktop_button" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_k6m63")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

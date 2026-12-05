@@ -68,7 +68,6 @@ func _physics_process(delta: float) -> void:
 		crouching = true
 		collision_box.shape.height = lerp(collision_box.shape.height, crouch_height, lerp_speed * delta)
 		head.position.y = lerp(head.position.y, crouch_head_height, lerp_speed * delta)
-		print(collision_box.shape.height)
 		#rounds the collision size and camera height
 		if (collision_box.shape.height - crouch_height) < .005:
 			collision_box.shape.height = crouch_height
@@ -78,7 +77,6 @@ func _physics_process(delta: float) -> void:
 		crouching = false
 		collision_box.shape.height = lerp(collision_box.shape.height, stand_height, lerp_speed * delta)
 		head.position.y = lerp(head.position.y, stand_head_height, lerp_speed * delta)
-		print(collision_box.shape.height)
 		#rounds the collision size and camera height
 		if (collision_box.shape.height - stand_height) > -.005:
 			collision_box.shape.height = stand_height

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bx3epw55r5ido"]
+
+[ext_resource type="Script" uid="uid://do3ni8kq1lhj8" path="res://level_select_button.gd" id="1_hhk7t"]
+[ext_resource type="AudioStream" uid="uid://dh4wtb8i6ba4n" path="res://assets/sounds/button.mp3" id="2_wf1gj"]
+
+[node name="level_select_button" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_hhk7t")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_wf1gj")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
